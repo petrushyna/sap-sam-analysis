@@ -1,0 +1,11 @@
+{
+  "env": {
+    "PYTHON": ".venv/Scripts/python.exe"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python* *)",
+      "Bash(poetry run python *)"
+    ]
+  }
+}
