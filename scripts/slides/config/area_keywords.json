@@ -1,0 +1,49 @@
+{
+  "Finance": [
+    "invoic", "paymen", "billi", "budget", "cost", "revenu",
+    "account", "financ", "expens", "tax", "audit", "ledger",
+    "cash", "credit", "debit", "profit", "loss", "balance sheet",
+    "treasur", "control", "cost center"
+  ],
+  "Manufacturing": [
+    "manufactur", "product", "assembl", "shop floor", "machin", "plant",
+    "work order", "bill of materials", "bom", "quality control", "inspect",
+    "production order", "capacit", "rout", "work center", "batch",
+    "mrp", "material requirement", "production planning"
+  ],
+  "R&D": [
+    "research", "develop", "r&d", "innovat", "prototyp", "design",
+    "engineer", "testin", "product development", "specificat", "requirement",
+    "feasibilit", "concept", "lab", "experiment"
+  ],
+  "Service": [
+    "servic", "customer service", "support", "helpdesk", "ticket", "incident",
+    "complaint", "service request", "maintenan", "repair", "field service",
+    "service level", "sla", "customer support", "after sales"
+  ],
+  "Professional Services": [
+    "consult", "project", "engagem", "client", "deliverabl",
+    "statement of work", "professional services", "advisor", "implement",
+    "workshop", "train", "onboard"
+  ],
+  "Supply Chain": [
+    "supply chain", "logistic", "warehous", "inventor", "shipment", "deliv",
+    "distribut", "transport", "freight", "carrier", "inbound", "outbound",
+    "stock", "replenish", "fulfill", "order fulfillment"
+  ],
+  "Sourcing & Procurement": [
+    "procur", "sourc", "purchase order", "purchase requisit", "vendor",
+    "supplier", "rfq", "request for quotation", "contract", "negotiat",
+    "purchas", "goods receipt", "po", "source to pay", "s2p"
+  ],
+  "Human Resources": [
+    "hr", "human resources", "employe", "onboard", "offboard", "payroll",
+    "recruit", "hirin", "leav", "absenc", "performan", "apprais",
+    "train", "learn", "benefit", "compensat", "workforce"
+  ],
+  "Asset Management": [
+    "asset", "maintenan", "equipment", "facilit",
+    "propert", "lifecycl", "depreciat", "work order", "preventive maintenan",
+    "corrective maintenan", "spare part", "plant maintenan"
+  ]
+}
