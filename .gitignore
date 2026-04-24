@@ -149,3 +149,4 @@ conf.py
 reports/bpmn_analysis.pdf
 scripts/slides/config/top3_csv_cache.json
 data/interim/org_model_areas.json
+.worktrees/
