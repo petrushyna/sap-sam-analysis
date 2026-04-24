@@ -24,9 +24,20 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger(__name__)
 
 
+def _find_data_root() -> Path:
+    # When running from a worktree, data lives in the main checkout two levels up
+    candidate = Path(__file__).resolve().parents[1] / "data" / "raw" / "sap_sam_2022" / "models"
+    if candidate.exists():
+        return candidate
+    fallback = Path(__file__).resolve().parents[3] / "data" / "raw" / "sap_sam_2022" / "models"
+    if fallback.exists():
+        return fallback
+    raise FileNotFoundError(f"Dataset not found at {candidate} or {fallback}")
+
+
 def main() -> None:
     log.info("Loading analysis data...")
-    data = load_analysis_data()
+    data = load_analysis_data(_find_data_root())
 
     SLIDES = [
         lambda d: slide_title(d),
