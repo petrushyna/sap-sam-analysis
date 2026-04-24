@@ -26,7 +26,7 @@ AREAS_ORDER = [
 ]
 _CACHE_PATH = Path(__file__).parent / "config" / "top20_csv_cache.json"
 _ORG_AREAS_PATH = Path(__file__).parents[2] / "data" / "interim" / "org_model_areas.json"
-_PARALLEL_WORKERS = 8
+_PARALLEL_WORKERS = 2
 
 
 @dataclass
