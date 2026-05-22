@@ -1,6 +1,9 @@
 [![REUSE status](https://api.reuse.software/badge/github.com/signavio/sap-sam)](https://api.reuse.software/info/github.com/signavio/sap-sam)
 
-# SAP Signavio Academic Models (SAP-SAM)
+# SAP Signavio Academic Models (SAP-SAM) — Analysis Fork
+
+> **This is a personal research fork of [signavio/sap-sam](https://github.com/signavio/sap-sam).**
+> It extends the original repository with BPMN analysis scripts that generate a slide-deck report (`reports/bpmn_analysis.pdf`) covering model statistics, per-organization business area classification, and cross-organization comparisons.
 
 This repository contains the source code for the paper `SAP Signavio Academic Models: A Large Process Model Dataset` by Diana Sola, Christian Warmuth, Bernhard Schäfer, Peyman Badakhshan, Jana-Rebecca Rehse, and Timotheus Kampik.
 
@@ -110,6 +113,21 @@ or
 conda env create -f environment-lock.yml  
 ```
 
+## Running the BPMN Analysis
+
+After completing the setup above, run the analysis script to generate the report:
+
+```shell
+poetry run python scripts/analyze_bpmn.py
+```
+
+This produces `reports/bpmn_analysis.pdf` — a slide deck with:
+- Models-per-organization statistics
+- Per-organization business area breakdown (Finance, Manufacturing, R&D, HR, etc.)
+- Cross-organization comparisons for the top 3 organizations
+
+> **Note:** The raw data (~38 GB) is not included in this repository and will not be downloaded with `git clone`. You must download it separately from [Zenodo](https://zenodo.org/record/7012043) and place the 103 CSV files at `data/raw/sap_sam_2022/models/`.
+
 ## Getting started
 
 We provide a [tutorial Jupyter Notebook](https://github.com/signavio/sap-sam/blob/main/notebooks/1_tutorial.ipynb) that illustrates the dataset format in more detail and shows how to use the csv parsers developed in `./src`.
@@ -178,6 +196,9 @@ In order to remove personal first and last names, emails or in some cases matric
     ├── notebooks             <- Jupyter notebooks.
     ├── reports            
     │   └── figures           <- Generated graphics and figures used in the paper.
+    ├── scripts               <- Analysis scripts (fork addition).
+    │   ├── analyze_bpmn.py   <- Entry point; generates reports/bpmn_analysis.pdf.
+    │   └── slides/           <- Individual slide modules.
     ├── src               
     │   └── sapsam            <- Source code and dictionaries for use in this project.
     ├── LICENSE               <- License that applies to the example code in this repository.
