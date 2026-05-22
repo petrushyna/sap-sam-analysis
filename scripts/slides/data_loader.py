@@ -24,8 +24,9 @@ AREAS_ORDER = [
     "Supply Chain", "Sourcing & Procurement", "Human Resources",
     "Asset Management", "Other", "Non-English",
 ]
-_CACHE_PATH = Path(__file__).parent / "config" / "top20_csv_cache.json"
-_ORG_AREAS_PATH = Path(__file__).parents[2] / "data" / "interim" / "org_model_areas.json"
+_CACHE_PATH = Path(__file__).parent / "config"
+_TOP20_CACHE = _CACHE_PATH / "top20_csv_cache.json"
+_ORG_AREAS_PATH = _CACHE_PATH / "org_model_areas.json"
 _PARALLEL_WORKERS = 2
 
 
@@ -168,8 +169,8 @@ def _build_cache(
     cache["_org_bpmn_counts"] = org_bpmn.to_dict()
     cache["_top_ids"] = top_ids
 
-    _CACHE_PATH.write_text(json.dumps(cache, indent=2), encoding="utf-8")
-    log.info("Cache written to %s", _CACHE_PATH)
+    _TOP20_CACHE.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+    log.info("Cache written to %s", _TOP20_CACHE)
 
     _write_org_model_areas(cache, top_ids)
     return cache
@@ -201,8 +202,8 @@ def load_analysis_data(ds_root: Path = DATA_DATASET) -> AnalysisData:
     logging.basicConfig(level=logging.INFO)
     csv_paths = get_csv_paths(ds_root)
 
-    if _CACHE_PATH.exists():
-        cache = json.loads(_CACHE_PATH.read_text(encoding="utf-8"))
+    if _TOP20_CACHE.exists():
+        cache = json.loads(_TOP20_CACHE.read_text(encoding="utf-8"))
         top_ids = cache.get("_top_ids", [])
         if top_ids:
             log.info("Full cache hit — skipping metadata load")
