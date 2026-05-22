@@ -87,6 +87,7 @@ def _build_cache(
     top_ids: list[str],
     org_total: pd.Series,
     org_bpmn: pd.Series,
+    ds_root: Path,
 ) -> dict:
     log.info("Building cache for top-%d orgs...", len(top_ids))
 
@@ -115,12 +116,12 @@ def _build_cache(
         model_ids = org_model_ids[org_id]
         if org_id in non_english_org_ids:
             cache[org_id] = {
-                "csv_paths": [str(p) for p in org_csv_paths[org_id]],
+                "csv_paths": [str(p.relative_to(ds_root)) for p in org_csv_paths[org_id]],
                 "model_areas": {str(mid): "Non-English" for mid in model_ids},
             }
         else:
             cache[org_id] = {
-                "csv_paths": [str(p) for p in org_csv_paths[org_id]],
+                "csv_paths": [str(p.relative_to(ds_root)) for p in org_csv_paths[org_id]],
                 "model_areas": {},
             }
 
@@ -228,7 +229,7 @@ def load_analysis_data(ds_root: Path = DATA_DATASET) -> AnalysisData:
     top_ids = list(org_bpmn.head(TOP_N).index)
     log.info("Top %d orgs: %s", TOP_N, top_ids)
 
-    cache = _build_cache(df_meta, top_ids, org_total, org_bpmn)
+    cache = _build_cache(df_meta, top_ids, org_total, org_bpmn, ds_root)
 
     top20 = [
         _org_analysis_from_cache(

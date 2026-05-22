@@ -8,6 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The underlying dataset is SAP Signavio Academic Models (SAP-SAM): ~1M business process models (BPMN 2.0, EPC, DMN, Value Chain, etc.). See the [paper](https://arxiv.org/abs/2208.12223) and [dataset on Zenodo](https://zenodo.org/record/7012043).
 
+## Git
+
+- Push to `public` remote (`github.com/petrushyna/sap-sam-analysis`) — this is the active fork
+- Do NOT push to `origin` (upstream SAP-SAM) or `private` (old fork)
+- Always confirm with the user before pushing
+
 ## Setup & Commands
 
 **Python**: always use `poetry run python` or `.venv/Scripts/python.exe` (project virtualenv):
